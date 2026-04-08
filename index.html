@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eligibility Checker System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <section id="login-page" class="page active">
+        <div class="container">
+            <div class="glass-card login-card">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>Eligibility Checker</h1>
+                </div>
+                <form id="login-form" class="form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required placeholder="Enter your username">
+                        <i class="fas fa-user input-icon"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                        <i class="fas fa-lock input-icon"></i>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <span>Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Details Page -->
+    <section id="details-page" class="page">
+        <div class="container">
+            <div class="glass-card details-card">
+                <h2><i class="fas fa-user-edit"></i> User Details</h2>
+                <form id="details-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="Enter full name" minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age *</label>
+                            <input type="number" id="age" name="age" required placeholder="Enter age" min="1" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">Gender *</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required placeholder="10-digit number" pattern="[0-9]{10}" maxlength="10">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Enter your address (optional)"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="income">Annual Income (₹) *</label>
+                            <input type="number" id="income" name="income" required placeholder="Enter annual income" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="employment">Employment Status *</label>
+                            <select id="employment" name="employment" required>
+                                <option value="">Select Status</option>
+                                <option value="Student">Student</option>
+                                <option value="Employed">Employed</option>
+                                <option value="Unemployed">Unemployed</option>
+                                <option value="Farmer">Farmer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input type="text" id="state" name="state" required placeholder="Enter your state">
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Area *</label>
+                            <select id="area" name="area" required>
+                                <option value="">Select Area</option>
+                                <option value="Rural">Rural</option>
+                                <option value="Urban">Urban</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <select id="category" name="category" required>
+                                <option value="">Select Category</option>
+                                <option value="General">General</option>
+                                <option value="OBC">OBC</option>
+                                <option value="SC/ST">SC/ST</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="education">Education *</label>
+                            <select id="education" name="education" required>
+                                <option value="">Select Education</option>
+                                <option value="10th">10th</option>
+                                <option value="12th">12th</option>
+                                <option value="UG">UG</option>
+                                <option value="PG">PG</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span>Continue</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>Eligibility Checker</span>
+            </div>
+            <div class="nav-menu" id="menu-btn">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </nav>
+
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-bars"></i> Menu</h3>
+                <button id="close-sidebar"><i class="fas fa-times"></i></button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-page="home-page"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" data-page="dashboard-page"><i class="fas fa-chart-bar"></i> Dashboard</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle"><i class="fas fa-clipboard-check"></i> Eligibility Check <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" data-scheme="scholarship"><i class="fas fa-graduation-cap"></i> Government Scholarship</a></li>
+                        <li><a href="#" data-scheme="farmer"><i class="fas fa-tractor"></i> Farmer Eligibility Scheme</a></li>
+                        <li><a href="#" data-scheme="women"><i class="fas fa-female"></i> Women Welfare Scheme</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" data-page="profile-page"><i class="fas fa-user-circle"></i> User Profile</a></li>
+                <li class="divider"></li>
+                <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+        <div class="container">
+            <div class="welcome-section">
+                <h1>Welcome, <span id="user-name-display">User</span>! 👋</h1>
+                <p>Check your eligibility for various government schemes</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card feature-card" data-page="eligibility-page">
+                    <div class="card-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <h3>Eligibility Check</h3>
+                    <p>Check if you qualify for government schemes</p>
+                    <button class="btn btn-secondary">Check Now</button>
+                </div>
+
+                <div class="card feature-card" data-page="dashboard-page">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Dashboard</h3>
+                    <p>View your eligibility history and results</p>
+                    <button class="btn btn-secondary">View Dashboard</button>
+                </div>
+
+                <div class="card feature-card" data-page="profile-page">
+                    <div class="card-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h3>User Profile</h3>
+                    <p>View and edit your personal information</p>
+                    <button class="btn btn-secondary">View Profile</button>
+                </div>
+            </div>
+
+            <!-- Tamil Nadu Government Schemes Section -->
+            <div class="tn-schemes-section">
+                <h2 class="section-title"><i class="fas fa-landmark"></i> Tamil Nadu Government Schemes Eligibility</h2>
+                <p class="section-subtitle">Check your eligibility for various state government welfare schemes</p>
+
+                <!-- Search and Filter -->
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="scheme-search" placeholder="Search schemes...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="women">
+                            <i class="fas fa-female"></i> Women & Social
+                        </button>
+                        <button class="filter-btn" data-category="education">
+                            <i class="fas fa-graduation-cap"></i> Education
+                        </button>
+                        <button class="filter-btn" data-category="health">
+                            <i class="fas fa-heartbeat"></i> Healthcare
+                        </button>
+                        <button class="filter-btn" data-category="agriculture">
+                            <i class="fas fa-tractor"></i> Agriculture
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Schemes Grid -->
+                <div class="tn-schemes-grid" id="tn-schemes-grid">
+                    <!-- Schemes will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eligibility Check Page -->
+    <section id="eligibility-page" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <button class="back-btn" id="back-to-home"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+            <div class="nav-menu" id="menu-btn-eligibility">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </nav>
+
+        <div class="container">
+            <h2 class="page-title">Select a Scheme</h2>
+            <p class="page-subtitle">Choose a government scheme to check your eligibility</p>
+
+            <div class="schemes-grid">
+                <div class="scheme-card" data-scheme="scholarship">
+                    <div class="scheme-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Government Scholarship</h3>
+                    <ul class="scheme-criteria">
+                        <li><i class="fas fa-check-circle"></i> Age: 18-25 years</li>
+                        <li><i class="fas fa-check-circle"></i> Income: < ₹2,00,000</li>
+                        <li><i class="fas fa-check-circle"></i> Education: 12th or above</li>
+                    </ul>
+                    <button class="btn btn-primary">Check Eligibility</button>
+                </div>
+
+                <div class="scheme-card" data-scheme="farmer">
+                    <div class="scheme-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Farmer Eligibility Scheme</h3>
+                    <ul class="scheme-criteria">
+                        <li><i class="fas fa-check-circle"></i> Employment: Farmer</li>
+                        <li><i class="fas fa-check-circle"></i> Income: < ₹3,00,000</li>
+                        <li><i class="fas fa-check-circle"></i> Area: Rural</li>
+                    </ul>
+                    <button class="btn btn-primary">Check Eligibility</button>
+                </div>
+
+                <div class="scheme-card" data-scheme="women">
+                    <div class="scheme-icon">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>Women Welfare Scheme</h3>
+                    <ul class="scheme-criteria">
+                        <li><i class="fas fa-check-circle"></i> Gender: Female</li>
+                        <li><i class="fas fa-check-circle"></i> Income: < ₹2,50,000</li>
+                    </ul>
+                    <button class="btn btn-primary">Check Eligibility</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard-page" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <button class="back-btn" id="back-to-home-dashboard"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+            <div class="nav-menu" id="menu-btn-dashboard">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </nav>
+
+        <div class="container">
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">Your eligibility check history</p>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-checks">0</h3>
+                        <p>Total Checks</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="eligible-count">0</h3>
+                        <p>Eligible</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon danger">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="not-eligible-count">0</h3>
+                        <p>Not Eligible</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <h3><i class="fas fa-history"></i> Recent Checks</h3>
+                <div id="history-list" class="history-list">
+                    <p class="empty-state">No eligibility checks yet. Start checking now!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile-page" class="page">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <button class="back-btn" id="back-to-home-profile"><i class="fas fa-arrow-left"></i> Back</button>
+            </div>
+            <div class="nav-menu" id="menu-btn-profile">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="glass-card profile-card">
+                <h2><i class="fas fa-user-circle"></i> User Profile</h2>
+                <div class="profile-info" id="profile-display">
+                    <!-- Profile details will be populated by JavaScript -->
+                </div>
+                <button class="btn btn-primary" id="edit-profile-btn">
+                    <i class="fas fa-edit"></i> Edit Details
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="loading-spinner" class="loading-spinner">
+                    <div class="spinner"></div>
+                    <p>Checking eligibility...</p>
+                </div>
+                <div id="result-content" class="result-content" style="display: none;">
+                    <div id="result-icon" class="result-icon"></div>
+                    <h2 id="result-title"></h2>
+                    <p id="result-message"></p>
+                    <div class="result-details" id="result-details"></div>
+                    <button class="btn btn-whatsapp" id="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Send Result via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scheme Details Modal -->
+    <div id="scheme-details-modal" class="modal">
+        <div class="modal-content scheme-details-content">
+            <div class="modal-header">
+                <button class="modal-close" id="scheme-details-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="scheme-details-body">
+                <!-- Scheme details will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
